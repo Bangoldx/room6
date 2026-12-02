@@ -9,6 +9,8 @@ import Comment from "./Comment";
 
 const PostPage = ({ user }) => {
 
+    console.log("hello from post page");
+
     const [post, setPost] = useState("");
     const { postId } = useParams();
 
