@@ -6,7 +6,7 @@ import java.util.List;
 
 @Entity
 public class Admin extends AbstractUser{
-    public Admin(String firstName, String lastName, String email, String username, String password, String role, List<String> subjects){
-        super(firstName, lastName, email, username, password, role, subjects);
+    public Admin(String firstName, String lastName, String email, String username, String password, String role){
+        super(firstName, lastName, email, username, password, role);
     }
 }

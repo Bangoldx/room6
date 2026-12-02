@@ -12,6 +12,7 @@ import com.room6.student_tutor.models.User;
 import com.room6.student_tutor.models.dto.ForumDTO;
 import com.room6.student_tutor.models.dto.SubjectsDTO;
 import com.room6.student_tutor.services.ForumServices;
+import com.room6.student_tutor.services.SubjectServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,6 +36,8 @@ public class SubjectController {
     private UserRepository userRepository;
     @Autowired
     private SubjectRepository subjectRepository;
+    @Autowired
+    private SubjectServices subjectServices;
 
     @GetMapping("/subjects")
     public List<SubjectsDTO> viewForums() {
@@ -56,6 +59,19 @@ public class SubjectController {
 
         subjectRepository.save(subject);
         return ResponseEntity.ok("Subject Created");
+    }
+
+    @GetMapping("/subjects/{subjectId}")
+    public ResponseEntity<?> viewSubject(@PathVariable int subjectId) {
+        {
+            Subjects subjects = subjectServices.getSubjectById(subjectId).orElse(null);
+            if(subjects == null) {
+                return ResponseEntity.status(404).body("subject not found");
+            }
+            SubjectsDTO subjectsDTO = new SubjectsDTO(subjects.getId(), subjects.getName(),subjects.getDescription());
+
+            return ResponseEntity.ok(subjectsDTO);
+        }
     }
 
 }

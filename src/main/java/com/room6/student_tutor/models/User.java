@@ -11,7 +11,7 @@ import java.util.List;
 public class User extends AbstractUser{
 
     public User(String firstName, String lastName, String email, String username, String pwHash, String role, List<String> subjects){
-        super(firstName, lastName, email, username, pwHash, role, subjects);
+        super(firstName, lastName, email, username, pwHash, role);
     }
 
     public User(String username, String password){

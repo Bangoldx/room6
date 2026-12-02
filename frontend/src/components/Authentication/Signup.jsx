@@ -53,7 +53,7 @@ const Signup = () => {
             setError(result);
             alert(error);
         } else {
-            alert(result);
+            alert("Successfully registered! Please log in.");
             setUsername("");
             setPassword("");
             setVerify("");

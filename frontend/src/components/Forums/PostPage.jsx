@@ -9,71 +9,90 @@ import Comment from "./Comment";
 
 const PostPage = ({ user }) => {
 
-    const [post, setPost] = useState("");
-    const { postId } = useParams();
+  const [post, setPost] = useState("");
+  const { postId } = useParams();
 
-    useEffect(() => {
-        const fetchPost = async () => {
-            try {
-                const response = await fetch(`http://localhost:8080/forumservices/forums/${postId}`, {
-                    method: "GET"
-                }
-                );
-                if (response.ok) {
-                    const forumData = await response.json();
-                    setPost(forumData);
-                } else {
-                    console.error("Failed to retrieve post");
-                    setPost([]);
-                }
-            } catch (error) {
-                console.log(error);
-            }
-        };
-        fetchPost();
-    }, [postId])
+  useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        const response = await fetch(`http://localhost:8080/forumservices/forums/${postId}`, {
+          method: "GET"
+        }
+        );
+        if (response.ok) {
+          const forumData = await response.json();
+          setPost(forumData);
+        } else {
+          console.error("Failed to retrieve post");
+          setPost([]);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchPost();
+  }, [postId])
 
-    const Item = styled(Paper)(({ theme }) => ({
-        backgroundColor: '#fff',
-        ...theme.typography.body2,
-        padding: theme.spacing(1),
-        textAlign: 'left',
-        width: "90%",
-        color: theme.palette.text.secondary,
-        ...theme.applyStyles('dark', {
-            backgroundColor: '#1A2027',
-        }),
-    }));
+  const Item = styled(Paper)(({ theme }) => ({
+    backgroundColor: '#fff',
+    ...theme.typography.body2,
+    padding: theme.spacing(1),
+    textAlign: 'left',
+    width: "90%",
+    color: theme.palette.text.secondary,
+    ...theme.applyStyles('dark', {
+      backgroundColor: '#1A2027',
+    }),
+  }));
 
-    return (
-        <>
-            <Container sx={{ maxWidth: false }}>
-                <Card sx={{ backgroundColor: '#7EA8BE' }}>
-                    <Box
-                        fullwidth
-                        sx={{ m: 2 }}>
+  return (
+    <>
+      {/* <h1>{post.title}</h1>
+        <h3>{post.body}</h3>
+         */}
 
-                        <Stack spacing={0} padding={1} key={post.id} >
-                            <Item sx={{ display: 'flex', alignItems: 'left', justifyContent: 'space-between', backgroundColor: '#F2E8DC', border: '1px solid black' }}>
-                                {/* <Avatar src={post.user.profileUrl} sx={{ width: 24, height: 24 }}></Avatar> */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexGrow: 1 }}>
-                                    <h1>{post.title}</h1>
-                                    {/* {<Rating name="read-only" precision={0.5} defaultValue={0} value={review.rating} readOnly sx={{ ml: 1,  }} />}
-                    ({review.rating}) */}
-                                </Box>
-                            </Item>
-                            <Item sx={{ border: '1px solid black' }}>{post.body}</Item>
-                        </Stack>
+      <Container maxWidth={false}>
+        <Card sx={{ backgroundColor: '#7EA8BE' }}>
+          <Box sx={{ m: 2, fullWidth: true }}>
+            <Stack spacing={0} p={1} key={post.id}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  backgroundColor: '#F2E8DC',
+                  border: '1px solid black',
+                  borderRadius: 1,
+                  p: 1
+                }}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexGrow: 1
+                  }}
+                >
+                  <Typography variant="h4">
+                    {post.title}
+                  </Typography>
+                </Box>
+              </Box>
 
-                    </Box>
-                    {/* <br /> */}
+              <Box sx={{ border: '1px solid black', borderRadius: 1, p: 2 }}>
+                {post.body}
+              </Box>
+            </Stack>
+            <Comment
+              post={post}
+              user={user} />
+          </Box>
+        </Card>
 
-                    <Comment
-                        post={post}
-                        user={user} />
-                </Card>
-            </Container>
-        </>
-    )
+      </Container>
+    </>
+
+  )
 }
 export default PostPage;

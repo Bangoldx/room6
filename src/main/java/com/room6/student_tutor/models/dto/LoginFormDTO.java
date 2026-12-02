@@ -31,7 +31,6 @@ public class LoginFormDTO {
 
     private String role;
 
-    private String subjects;
 
 
     public String getUsername() {
@@ -82,11 +81,4 @@ public class LoginFormDTO {
         this.role = role;
     }
 
-    public String getSubjects() {
-        return subjects;
-    }
-
-    public void setSubjects(String subjects) {
-        this.subjects = subjects;
-    }
 }

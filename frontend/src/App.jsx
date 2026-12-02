@@ -174,8 +174,8 @@ function App() {
             </Route>
 
             <Route path='forums'
-              element={<Forum 
-              user={user}/>}>
+              element={<Forum
+                user={user} />}>
             </Route>
 
             <Route path='newpost'
@@ -213,16 +213,17 @@ function App() {
 
             <Route
               path='subjects'
-              element={<Subjects 
-              user={user}/>}
+              element={<Subjects
+                user={user} />}
             />
             <Route path='/newsubject'
               element={<NewSubject
               />}>
             </Route>
             <Route
-              path='/subjects/:subject' // I dont actually know how i am going to set this up yet.,.,.
-              element={<SubjectPage />}
+              path='/subjects/:subjectId' // I dont actually know how i am going to set this up yet.,.,.
+              element={<SubjectPage
+                user={user} />}
             />
           </Routes>
 

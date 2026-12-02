@@ -14,17 +14,15 @@ public class UserDTO {
     private String lastName;
     private String email;
     private String role;
-    private List<String> subjects;
     private int id;
 
-    public UserDTO(String username, String firstName, String lastName, String email, String role, List<String> subjects, int id) {
+    public UserDTO(String username, String firstName, String lastName, String email, String role, int id) {
         this.username = username;
 //        this.password = password;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.role = role;
-        this.subjects = subjects;
         this.id = id;
     }
 
@@ -77,14 +75,6 @@ public class UserDTO {
 
     public void setRole(String role) {
         this.role = role;
-    }
-
-    public List<String> getSubjects() {
-        return subjects;
-    }
-
-    public void setSubjects(List<String> subjects) {
-        this.subjects = subjects;
     }
 
     public int getId() {
